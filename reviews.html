@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Полимер-Групп — Отзывы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html" class="logo">Полимер-Групп</a>
+      
+      <div class="tag">Отзывы</div>
+    </div>
+    <button class="burger" aria-label="Меню" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="sideMenu" class="side-menu" aria-hidden="true">
+    <button class="menu-close" onclick="toggleMenu()">✕</button>
+    <a href="index.html">Главная</a>
+    <a href="bottles.html">Бутылки</a>
+    <a href="preform.html">Преформа</a>
+    <a href="caps.html">Пробки</a>
+    <a href="recycling.html">Переработка</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+
+  <main class="page">
+    <section class="page-header">
+      <h1>Отзывы клиентов</h1>
+    </section>
+
+    <section class="reviews-grid">
+      <article class="review">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Иван">
+        <div class="review-body">
+          <div class="review-header">
+            <strong>Иван П.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Сотрудничаем с «Полимер-Групп» уже 2 года — качество стабильное, поставки в срок.</p>
+        </div>
+      </article>
+
+      <article class="review">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Елена">
+        <div class="review-body">
+          <div class="review-header">
+            <strong>Елена С.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Хорошие цены и внимательный менеджер. Рекомендуем для малого и среднего бизнеса.</p>
+        </div>
+      </article>
+
+      <article class="review">
+        <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Алексей">
+        <div class="review-body">
+          <div class="review-header">
+            <strong>Алексей К.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Проблем с логистикой не было, упаковка — аккуратная и надёжная.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h4>Корзина</h4>
+      <button class="close" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Итого: <span id="cartTotal">₽0</span></div>
+      <label>Телефон
+        <input id="checkoutPhone" type="tel" placeholder="+7 (___) ___-__-__" />
+      </label>
+      <label>Электронная почта
+        <input id="checkoutEmail" type="email" placeholder="client@example.com" />
+      </label>
+      <button class="btn" onclick="checkout()">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <button class="cart-toggle" aria-label="Открыть корзину" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Полимер-Групп — Переработка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+        <a href="index.html" class="logo">Полимер-Групп</a>
+      <div class="tag">Переработка пластика и канистр</div>
+    </div>
+    <button class="burger" aria-label="Меню" onclick="toggleMenu()">☰</button>
+  </header>
+
+<nav id="sideMenu" class="side-menu">
+  <button class="menu-close" onclick="toggleMenu()">✖</button>
+  <a href="index.html">Главная</a>
+  <a href="bottles.html">Бутылки</a>
+  <a href="preform.html">Преформа</a>
+  <a href="caps.html">Пробки</a>
+  <a href="recycling.html">Переработка</a>
+  <a href="reviews.html">Отзывы</a>
+  <a href="contacts.html">Контакты</a>
+</nav>
+
+<main class="page">
+  <section class="contact-section">
+    <h2>Переработка пластика</h2>
+    <p>Мы принимаем и перерабатываем пластиковые бутылки и канистры, превращая их в новое сырьё.  
+    «Полимер-Групп» делает производство экологичным и снижает вред для окружающей среды.</p>
+  </section>
+</main>
+
+<main class="page">
+    <section class="page-header">
+      <h1>Связаться с нами</h1>
+      <p>Оставьте сообщение — мы свяжемся с вами для уточнения деталей заказа.</p>
+    </section>
+
+    <section class="contact-section">
+      <div class="contact-grid">
+        <div>
+          <h3>Офис и производство</h3>
+          <p>г. Чебоксары, ул. Хозяйственный проезд, д.15</p>
+          <p>Телефон: +7 902-663-19-74</p>
+          <p>Email: atf21@mail.ru</p>
+        </div>
+
+        <form id="contactForm" class="contact-form" onsubmit="sendContactForm(event)">
+          <label>Имя
+            <input id="cfName" type="text" required placeholder="Иван Иванов">
+          </label>
+          <label>Телефон
+            <input id="cfPhone" type="tel" required placeholder="+7 (___) ___-__-__">
+          </label>
+          <label>Email
+            <input id="cfEmail" type="email" required placeholder="client@example.com">
+          </label>
+          <label>Сообщение
+            <textarea id="cfMessage" rows="5" placeholder="Коротко опишите запрос"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Отправить</button>
+            <button class="btn ghost" type="reset">Очистить</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

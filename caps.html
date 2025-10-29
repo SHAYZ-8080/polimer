@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Полимер-Групп — Пробки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html" class="logo">Полимер-Групп</a>
+      <div class="tag">Пробки</div>
+    </div>
+    <button class="burger" aria-label="Меню" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="sideMenu" class="side-menu" aria-hidden="true">
+    <button class="menu-close" onclick="toggleMenu()">✕</button>
+    <a href="index.html">Главная</a>
+    <a href="bottles.html">Бутылки</a>
+    <a href="preform.html">Преформа</a>
+    <a href="caps.html">Пробки</a>
+    <a href="recycling.html">Переработка</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+
+  <main class="page">
+    <section class="page-header">
+      <h1>Пробки</h1>
+      <p>Разнообразие крышек и колпачков для ваших ёмкостей.</p>
+    </section>
+
+    <section class="catalog" id="catalog"></section>
+  </main>
+
+  <!-- модал + корзина -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-body">
+      <button class="close" onclick="closeModal('productModal')">✕</button>
+      <div class="modal-grid">
+        <div class="carousel" id="modalCarousel">
+          <button class="thumb-prev" aria-label="Предыдущее" onclick="carouselPrev()">‹</button>
+          <div class="carousel-main">
+            <img id="carouselMainImg" src="" alt="Фото товара">
+          </div>
+          <button class="thumb-next" aria-label="Следующее" onclick="carouselNext()">›</button>
+          <div id="carouselThumbs" class="carousel-thumbs"></div>
+        </div>
+        <div class="modal-info">
+          <h3 id="modalTitle">Название</h3>
+          <p id="modalPrice" class="price">₽0</p>
+          <p id="modalDesc" class="desc">Описание...</p>
+
+          <label>Упаковка
+            <select id="modalPackage">
+              <option value="box">Коробка</option>
+            </select>
+          </label>
+
+          <label>Кол-во упаковок
+            <input id="modalQty" type="number" min="1" value="1" />
+          </label>
+
+          <div class="modal-actions">
+            <button class="btn" onclick="addToCartFromModal()">Добавить в корзину</button>
+            <button class="btn cancel" onclick="closeModal('productModal')">Отмена</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h4>Корзина</h4>
+      <button class="close" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Итого: <span id="cartTotal">₽0</span></div>
+      <label>Телефон
+        <input id="checkoutPhone" type="tel" placeholder="+7 (___) ___-__-__" />
+      </label>
+      <label>Электронная почта
+        <input id="checkoutEmail" type="email" placeholder="client@example.com" />
+      </label>
+      <button class="btn" onclick="checkout()">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <button class="cart-toggle" aria-label="Открыть корзину" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+
+  <script src="script.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', ()=> renderCatalog('caps'));</script>
+</body>
+</html>

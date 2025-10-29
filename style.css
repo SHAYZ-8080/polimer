@@ -1,0 +1,549 @@
+/* =========================================================
+   Полностью адаптивный стиль для проекта "Полимер-Групп"
+   - Мобильный первый
+   - Гибкая типографика (clamp)
+   - Адаптивный hero (не "исчезает")
+   - Дружественная к доступности и производительности
+   ========================================================= */
+
+/* -------------------------
+   Переменные дизайна
+   ------------------------- */
+   :root{
+    /* Цвета */
+    --bg: #f5f8fc;
+    --nav: #0d3b66;
+    --nav-2: #144d82;
+    --accent: #1e90ff;
+    --accent-2: #0b78e6;
+    --muted: #6b7a8a;
+    --card: #ffffff;
+    --glass: rgba(255,255,255,0.48);
+    --overlay-dark: rgba(3,10,18,0.56);
+  
+    /* Типографика */
+    --font-sans: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    --fw-regular: 400;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+  
+    /* Отступы / размеры */
+    --g-xxs: 6px;
+    --g-xs: 8px;
+    --g-sm: 12px;
+    --g: 16px;
+    --g-md: 20px;
+    --g-lg: 28px;
+    --radius: 12px;
+    --container-max: 1200px;
+  
+    /* Адаптивная типографика (базовый масштаб) */
+    --fs-base: 16px;
+  }
+  
+  /* -------------------------
+     Базовый сброс / доступность
+     ------------------------- */
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+  
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px; /* mobile-first base */
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #17334a;
+    line-height: 1.45;
+    font-weight: var(--fw-regular);
+    -webkit-font-feature-settings: "kern";
+    font-feature-settings: "kern";
+  }
+  
+  /* Скрытый текст для скринридеров */
+  .sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    border: 0;
+  }
+  
+  /* Ссылки и кнопки */
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  
+  /* -------------------------
+     Контейнер / сетка страницы
+     ------------------------- */
+  .page {
+    max-width: var(--container-max);
+    margin: var(--g-lg) auto;
+    padding: 0 var(--g);
+  }
+  
+  /* -------------------------
+     Хедер / навигация
+     ------------------------- */
+  .site-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: var(--g) calc(var(--g) + 4px);
+    background: linear-gradient(180deg, var(--nav), var(--nav-2));
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    box-shadow: 0 4px 18px rgba(13,59,102,0.12);
+  }
+  
+  .brand {
+    display:flex;
+    gap: 6px;
+    flex-direction: column;
+  }
+  
+  .logo {
+    font-weight: var(--fw-bold);
+    font-size: clamp(1rem, 3.6vw, 1.25rem);
+    color: white;
+    letter-spacing: 0.4px;
+  }
+  
+  .tag {
+    font-size: 0.85rem;
+    opacity: 0.95;
+    color: rgba(255,255,255,0.9);
+  }
+  
+  /* Бургер меню (показываем на мобильных) */
+  .burger{
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  
+  /* -------------------------
+     Side menu (правое меню)
+     ------------------------- */
+  .side-menu{
+    position: fixed;
+    right: -360px;
+    top: 0;
+    height: 100%;
+    width: 320px;
+    max-width: 80%;
+    padding: calc(var(--g) * 1.5);
+    background: linear-gradient(180deg, var(--nav-2), #0c3a5e);
+    color: white;
+    box-shadow: -8px 0 30px rgba(12,58,94,0.32);
+    transition: right .32s cubic-bezier(.2,.9,.2,1);
+    z-index: 1250;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    will-change: right;
+  }
+  .side-menu.show { right: 0; }
+  .side-menu a { color: white; padding: 10px; border-radius: 8px; display: block; }
+  .menu-close { background: transparent; border: 0; color: white; font-size: 1.2rem; align-self: flex-end; cursor: pointer; }
+  
+  /* -------------------------
+     Кнопки (универсально)
+     ------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(30,144,255,0.12);
+    font-weight: 600;
+    cursor: pointer;
+    border: 0;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-3px); transition: transform .14s ease; }
+  .btn.ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  
+  
+
+/* ===== Accessible Cancel/Secondary buttons ===== */
+.btn.cancel, .btn.secondary, .btn-outline, .btn--cancel, .btn[aria-label="Отмена"], .btn[data-variant="cancel"]{
+  background: #ffffff;
+  color: #17334a;
+  border: 1px solid #d5e2f2;
+  box-shadow: 0 2px 8px rgba(2,10,30,0.06);
+}
+.btn.cancel:hover, .btn.secondary:hover, .btn-outline:hover, .btn--cancel:hover{
+  transform: translateY(-2px);
+  background: #f6f9ff;
+}
+.btn.cancel:active, .btn.secondary:active, .btn-outline:active, .btn--cancel:active{
+  transform: translateY(0);
+}
+.btn.cancel:focus-visible, .btn.secondary:focus-visible, .btn-outline:focus-visible, .btn--cancel:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Modal footer/action row layout */
+.modal .actions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+/* -------------------------
+     Hero (главная секция)
+     - mobile-first: overlay поверх изображения, но не "исчезает"
+     ------------------------- */
+  .hero {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    /* min-height: гибкая: мобильный 40vh, планшет 50-60vh, десктоп 55-70vh */
+    min-height: clamp(36vh, 48vh, 64vh);
+    background: linear-gradient(180deg, #e9f2ff 0%, #f5f8fc 100%);
+    display: block;
+  }
+  
+  /* Делаем .hero-media абсолютным фон-слоем — это даёт надёжное заполнение */
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+  }
+  
+  /* Картинка должна заполнить контейнер и корректно кадрироваться */
+  .hero-media img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    -o-object-fit: cover;
+    filter: contrast(1.02);
+  }
+  
+  /* Оверлей — карточка с текстом/кнопками */
+  .hero-overlay {
+    /* По умолчанию (mobile-first) — небольшой отступ от краёв и центральное выравнивание */
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    max-width: calc(100% - 24px);
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.22));
+    color: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 10px 36px rgba(2,10,30,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    max-height: calc(100% - 24px);
+    overflow: auto; /* если текста много — прокрутка внутри оверлея */
+  }
+  
+  /* Типографика в hero */
+  .hero-title{
+    margin: 0;
+    /* гибкий размер: от 1.3rem (mobile) до 2.4rem (desktop) */
+    font-size: clamp(1.3rem, 4.8vw, 2.4rem);
+    line-height: 1.05;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.32);
+  }
+  
+  .hero-sub{
+    margin: 0;
+    font-size: clamp(.95rem, 3.2vw, 1.05rem);
+    color: rgba(255,255,255,0.92);
+    max-width: 80ch;
+  }
+  
+  /* CTA внутри hero: на мобильных кнопки в колонке */
+  .hero-cta{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-cta .btn{ font-size: 0.95rem; }
+  
+  /* Задержка появления для плавности (опционально) */
+  .hero-overlay.is-hidden { opacity: 0; transform: translateY(8px); transition: none; }
+  .hero-overlay { transition: opacity .28s ease, transform .28s ease; }
+  
+  /* -------------------------
+     Intro cards, Catalog и карточки товаров
+     ------------------------- */
+  .intro-cards .grid { display: grid; gap: 12px; grid-template-columns: repeat(1, 1fr); margin: 18px 0; }
+  @media (min-width: 720px) {
+    .intro-cards .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  }
+  
+  .intro-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 8px 26px rgba(16,40,60,0.06);
+    text-align: left;
+  }
+  .intro-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+  
+  /* Каталог — гибкая сетка карточек */
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+  }
+  @media (min-width: 560px) {
+    .catalog { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+  @media (min-width: 920px) {
+    .catalog { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+  @media (min-width: 1200px) {
+    .catalog { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  }
+  
+  /* Карточка товара — использует aspect-ratio для предсказуемой высоты */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,30,45,0.06);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(15,30,45,0.08); }
+  .card .img-wrap { width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #f3f6fb; display: block; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .body { padding: 12px; flex: 1 1 auto; }
+  .card h3 { margin: 6px 0 8px; font-size: 1.02rem; }
+  .card .price { color: var(--accent); font-weight: 700; }
+  
+  /* -------------------------
+     Модалки (доступность)
+     ------------------------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    display: none; /* controlled via .show in JS */
+    align-items: center;
+    justify-content: center;
+    background: rgba(3,10,18,0.48);
+    backdrop-filter: blur(3px);
+    z-index: 1350;
+    padding: 24px;
+  }
+  .modal.show { display: flex; }
+  .modal .modal-body {
+    width: 100%;
+    max-width: 980px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(2,10,30,0.22);
+    position: relative;
+    max-height: 90vh;
+    overflow: auto;
+  }
+  .modal .close { position: absolute; right: 16px; top: 12px; border: 0; background: transparent; font-size: 1.2rem; cursor: pointer; }
+  
+  /* Модальная сетка: на мобильных — колонка, на больших — двухколонка */
+  .modal-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .modal-grid { grid-template-columns: 1fr 360px; gap: 18px; align-items: start; }
+  }
+  
+  /* Карусель в модалке */
+  .carousel-main { width: 100%; height: 360px; border-radius: 8px; background: #f3f6fb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .carousel-main img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  
+  /* -------------------------
+     Панель корзины
+     - на мобильных становится bottom-sheet
+     ------------------------- */
+  .cart-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 340px;
+    max-width: calc(100% - 36px);
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(3,10,30,0.18);
+    z-index: 1555;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cart-panel .cart-header { display:flex; align-items:center; justify-content:space-between; padding: 12px 14px; background: linear-gradient(90deg, var(--nav), var(--nav-2)); color: white; }
+  .cart-items { max-height: 260px; overflow: auto; padding: 12px; }
+  .cart-footer { padding: 12px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(180deg,#ffffff,#fbfdff); }
+  .cart-footer input { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #e6eef8; }
+  
+  /* Кнопка открытия корзины */
+  .cart-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 380px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 12px;
+    border-radius: 999px;
+    box-shadow: 0 12px 32px rgba(30,144,255,0.14);
+    cursor: pointer;
+    z-index: 1260;
+  }
+  
+  /* -------------------------
+     Формы / контакт
+     ------------------------- */
+  .contact-form input, .contact-form textarea, .modal-info input, .modal-info select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e6eef8;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+  
+  /* -------------------------
+     Утилиты
+     ------------------------- */
+  .center { text-align: center; }
+  .hidden { display: none !important; }
+  .kv { display: inline-flex; gap: 8px; align-items: center; }
+  
+  /* -------------------------
+     Адаптивные точки (улучшаем лэйаут на больших экранах)
+     ------------------------- */
+  
+  /* Большие смартфоны / маленькие планшеты */
+  @media (min-width: 480px) {
+    .hero-overlay { padding: 20px; left: 18px; right: 18px; top: 18px; }
+    .hero-sub { font-size: 1rem; }
+  }
+  
+  /* Планшеты — позиционируем оверлей справа/слева (более "десктопный" вид) */
+  @media (min-width: 720px) {
+    .page { padding: 0 var(--g-md); }
+  
+    /* делаем оверлей компактнее и фиксированным в левом верхнем углу */
+    .hero-overlay {
+      left: 40px;
+      top: 40px;
+      right: auto;
+      max-width: 640px;
+      max-height: calc(100% - 80px);
+      align-items: flex-start;
+      text-align: left;
+      padding: 28px;
+    }
+  
+    /* кнопки рядом */
+    .hero-cta { flex-wrap: nowrap; }
+    .hero-cta .btn { min-width: 140px; }
+  }
+  
+  /* Desktop */
+  @media (min-width: 980px) {
+    .page { padding: 0; }
+    .hero { min-height: clamp(50vh, 58vh, 72vh); }
+    .brand { flex-direction: row; gap: 12px; align-items: center; }
+    /* .burger { display: none; } на десктопе бургер теперь остаётся видимым */
+  }
+  
+  /* Очень большие экраны */
+  @media (min-width: 1400px) {
+    :root { --container-max: 1400px; }
+    .hero-overlay { left: 64px; top: 64px; padding: 36px; }
+  }
+  
+  /* -------------------------
+     Преференции пользователя
+     ------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  }
+  
+  /* Mobile override: Увеличиваем min-height для .hero на крайне маленьких экранах */
+  @media (max-width: 479px) {
+    .hero {
+      min-height: 50vh;
+    }
+  }
+  
+  /* -------------------------
+     Отдельные исправления известных проблем
+     - Надёжные правила для изображений (чтобы не "крашились")
+     - Ограничение overflow на контейнерах
+     ------------------------- */
+  img, picture, svg, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .hero img, .card img {
+    /* object-fit должен применяться, когда у элемента есть размер (aspect-ratio или height) */
+    -o-object-fit: cover;
+    object-fit: cover;
+    object-position: center center;
+  }
+  
+  /* Если где-то нужно, можно быстро подавать обрезку содержимого */
+  .truncate-1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .truncate-2 { 
+    display: -webkit-box; 
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical; 
+    line-clamp: 2; 
+    box-orient: vertical; 
+    overflow: hidden; 
+  }
+  
+  /* -------------------------
+     Конец файла
+     ------------------------- */
+  
+
+/* Safety net: ensure hero media always fills and remains visible on small screens */
+.hero { position: relative; }
+.hero-media{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-media img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 479px){
+  .hero{ min-height: 50vh; }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Полимер-Групп — Главная</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html" class="logo">Полимер-Групп</a>
+      <div class="tag">Пластиковая упаковка для бизнеса</div>
+    </div>
+    <button class="burger" aria-label="Меню" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="sideMenu" class="side-menu" aria-hidden="true">
+    <button class="menu-close" onclick="toggleMenu()">✕</button>
+    <a href="index.html">Главная</a>
+    <a href="bottles.html">Бутылки</a>
+    <a href="preform.html">Преформа</a>
+    <a href="caps.html">Пробки</a>
+    <a href="recycling.html">Переработка</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <picture class="hero-media">
+        <source media="(min-width:1200px)" srcset="https://avatars.mds.yandex.net/i?id=d336321b05bae661d4fe41f17d3dfa67_l-5330388-images-thumbs&n=13">
+        <img src="https://images.unsplash.com/photo-1580910051075-3d57b3a7b7a9?q=80&w=1200&auto=format&fit=crop" alt="Каталог бутылок и упаковки" class="hero-img">
+      </picture>
+      <div class="hero-overlay">
+        <h1 id="greeting" class="hero-title">Качество и надёжность — то, что вы искали!</h1>
+        <p class="hero-sub">Мы производим и поставляем пластиковые бутылки, преформы и пробки. Современные решения, быстрые поставки и индивидуальные упаковки для вашего бизнеса.</p>
+        <div class="hero-cta">
+          <a class="btn" href="bottles.html">Перейти в каталог</a>
+          <a class="btn ghost" href="contacts.html">Связаться с нами</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-cards">
+      <div class="grid">
+        <div class="intro-card">
+          <img src="https://i.postimg.cc/1tMvDd0r/orig.png" alt="">
+          <h3>Сертифицированное производство</h3>
+          <p>Контроль качества на каждом этапе и индивидуальный подход.</p>
+        </div>
+        <div class="intro-card">
+          <img src="https://avatars.mds.yandex.net/i?id=654b19b9a8691e99d4df6a949796e4fa_l-4903276-images-thumbs&n=13" alt="">
+          <h3>Быстрая логистика</h3>
+          <p>Гибкие сроки поставок по России.</p>
+        </div>
+        <div class="intro-card">
+          <img src="https://static.vecteezy.com/system/resources/previews/001/185/218/non_2x/ecology-saving-gear-concept-vector.jpg" alt="">
+          <h3>Экологичные решения</h3>
+          <p>Опции переработанного пластика и минимальная упаковка.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-catalog">
+      <h2>Популярные бутылки</h2>
+      <div id="previewCatalog" class="catalog"></div>
+      <div class="center"><a class="btn" href="bottles.html">Полный каталог</a></div>
+    </section>
+  </main>
+
+  <!-- Модальные и панели (универсальные) -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-body">
+      <button class="close" onclick="closeModal('productModal')">✕</button>
+      <div class="modal-grid">
+        <div class="carousel" id="modalCarousel">
+          <button class="thumb-prev" aria-label="Предыдущее" onclick="carouselPrev()">‹</button>
+          <div class="carousel-main">
+            <img id="carouselMainImg" src="" alt="Фото товара">
+          </div>
+          <button class="thumb-next" aria-label="Следующее" onclick="carouselNext()">›</button>
+          <div id="carouselThumbs" class="carousel-thumbs"></div>
+        </div>
+        <div class="modal-info">
+          <h3 id="modalTitle">Название</h3>
+          <p id="modalPrice" class="price">₽0</p>
+          <p id="modalDesc" class="desc">Описание...</p>
+
+          <label>Упаковка
+            <select id="modalPackage">
+              <option value="box">Пленка</option>
+            </select>
+          </label>
+
+          <label>Кол-во упаковок
+            <input id="modalQty" type="number" min="1" value="1" />
+          </label>
+
+          <div class="modal-actions">
+            <button class="btn" onclick="addToCartFromModal()">Добавить в корзину</button>
+            <button class="btn cancel" type="button">Отмена</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Корзина -->
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h4>Корзина</h4>
+      <button class="close" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Итого: <span id="cartTotal">₽0</span></div>
+      <label>Телефон
+        <input id="checkoutPhone" type="tel" placeholder="+7 (___) ___-__-__" />
+      </label>
+      <label>Электронная почта
+        <input id="checkoutEmail" type="email" placeholder="client@example.com" />
+      </label>
+      <button class="btn" onclick="checkout()">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <button class="cart-toggle" aria-label="Открыть корзину" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
